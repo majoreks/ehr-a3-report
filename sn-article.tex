@@ -104,7 +104,7 @@
 \author[1]{\sur{Navdeep Kaur}}\email{navdeep.kaur@estudiants.urv.cat}
 \equalcont{These authors contributed equally to this work.}
 
-\author[1]{\sur{Laia Fortuny Parull}}\email{laia.fortuny@fundacio.urv.cat}
+\author[1]{\sur{Laia Fortuny Parull}}\email{laia.fortunyp@estudiants.urv.cat}
 \equalcont{These authors contributed equally to this work.}
 
 \author[1]{\sur{Szymon Majorek}}\email{szymonpawel.majorek@estudiants.urv.cat}
@@ -136,7 +136,7 @@ In unadjusted analyses, both government-insured and self-pay patients exhibited 
 % 
 % \textbf{Conclusion:} The abstract serves both as a general introduction to the topic and as a brief, non-technical summary of the main results and their implications. The abstract must not include subheadings (unless expressly permitted in the journal's Instructions to Authors), equations or citations. As a guide the abstract should not exceed 200 words. Most journals do not set a hard limit however authors are advised to check the author instructions for the journal they are submitting to.}
 
-\keywords{electronic medical records, electronic health records, in-hospital mortality, insurance, intensive care unit}
+\keywords{electronic medical records, electronic health records, in-hospital mortality, insurance, intensive care unit, odds ratio}
 
 %%\pacs[JEL Classification]{D8, H51}
 
@@ -178,7 +178,15 @@ We conducted a retrospective observational cohort study using data from the Medi
 
 The study cohort consisted of ICU stays meeting specific inclusion criteria to ensure a focus on substantial ICU admissions. Initially, all ICU stays with an ICU length of stay (LOS) greater than 2 days (i.e., more than 48 hours) in the MIMIC-III database. This threshold was chosen to focus on relatively prolonged ICU admissions, likely reflecting serious critical illness.
 
-For the primary analyses incorporating illness severity, the cohort was restricted to adult ICU stays (age more than 18 years). This restriction was applied because severity-of-illness scores such as SOFA are not validated in neonatal or pediatric populations and showed substantial missingness in younger patients. If a patient had more than one ICU stay that met the LOS $> 2$ days criterion, each ICU stay was treated as a separate observation.
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/hist_age-distribution_na-sofa-score.png}
+\caption{Age distribution among records with missing (NA) SOFA score.}\label{fig-sofa-na-age-distribution}
+\end{figure}
+
+For the primary analyses incorporating illness severity, the cohort was restricted to adult ICU stays (age more than 18 years). This restriction was applied because severity-of-illness scores such as SOFA are not validated in neonatal or pediatric populations \cite{10.1001/jamapediatrics.2017.2352} and showed substantial missingness in younger patients, shown among early cohort selection on figure \ref{fig-sofa-na-age-distribution}.
+
+If a patient had more than one ICU stay that met the LOS $> 2$ days criterion, each ICU stay was treated as a separate observation.
 
 \textbf{Exclusion criteria}: We excluded ICU stays with LOS $\leq 2$ days as noted. In MIMIC-III, each ICU stay record was linked to a hospital admission record and a patient record. We merged the ICU stay data with the hospital admissions table to retrieve insurance information and outcomes, and with the patient's demographics details to retrieve characteristics like gender and ethnicity. We verified that all ICU stays in our filtered cohort had complete information for insurance type and hospital outcome. The merging and filtering process yielded a final analytic cohort of ICU stays that satisfied the inclusion criteria. 
 
@@ -202,17 +210,37 @@ After cohort extraction, data preprocessing and exploratory analysis were conduc
 
 The primary outcome variable (in-hospital mortality) was defined using the $HOSPITAL\_EXPIRE\_FLAG$ variable and treated as a binary outcome (1 = died during hospitalization, 0 = survived to discharge). Insurance status, which was originally recorded as multiple categories in the $ADMISSIONS$ table, was recorded into three clinically interpretable groups: Private, Government (including Medicare, Medicaid, and other government insurance), and self-pay (uninsured). This grouping was performed to improve interpretability and statistical stability, given the small number of uninsured ICU stays.
 
-Demographic variables included sex, age and ethnicity. Due to the de-identification procedures in MIMIC-III, ages above 89 years are artificially shifted. To avoid distortion from implausible values, age was capped at 89 years and used as a continuous variable in adjusted analysis. Analyses incorporating illness severity were restricted to patients aged $\geq$18 years. Sex was coded as male or female. Ethnicity entries in MIMIC-III are highly granular, therefore, ethnicity was grouped into broader categories (white, black, hispanic/latino, asian, other and unknown) to reduce sparsity and improve interpretability. 
+Demographic variables included sex, age and ethnicity. Due to the de-identification procedures in MIMIC-III, ages above 89 years are artificially shifted. To avoid distortion from implausible values, age was capped at 89 years and used as a continuous variable in adjusted analysis. Analyses incorporating illness severity were restricted to patients aged $\geq$18 years. Age distribution after abovementioend adjustments is depicted on figure \ref{fig-age-distribution}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/hist_age-adjusted.png}
+\caption{Age (adjusted) distribution among patients included in the study.}\label{fig-age-distribution}
+\end{figure}
+
+Sex was coded as male or female. Ethnicity entries in MIMIC-III are highly granular, therefore, ethnicity was grouped into broader categories (white, black, hispanic/latino, asian, other and unknown) to reduce sparsity and improve interpretability. 
 
 Variables related to admission included admission type (emergency, urgent, or elective), admission location, and ICU unit type. These variables were included to characterize the cohort and adjust for clinical context. 
 
-Illness severity was quantified using the SOFA score. Remaining missing SOFA values were imputed using the cohort median, and a binary indicator variable reflecting SOFA missingness was included in adjusted models to preserve information associated with the presence or absence of recorded severity data. 
+Illness severity was quantified using the SOFA score. Remaining missing SOFA values were imputed using the cohort median, and a binary indicator variable reflecting SOFA missingness was included in adjusted models to preserve information associated with the presence or absence of recorded severity data. Distribution of SOFA score among patients included in the study can be observed on figure \ref{fig-sofa-distribution}. 
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/hist_sofa-distribution.png}
+\caption{SOFA score distribution among patients included in the study.}\label{fig-sofa-distribution}
+\end{figure}
 
 \subsection{Exploratory data analysis}\label{subsec-materials_methods-eda}
 
 Descriptive analysis was performed to characterize the study's cohort overall and stratified by insurance groups. Categorical variables were summarized using counts and percentages, and continuous variables were summarized using medians and interquartile ranges due to non-normal distributions.
 
-Insurance status was found to be highly unbalanced within the cohort. Among 28,916 ICU stays with LOS $>$2 days, only 238 (0.82\%) were classified as self-pay. Government Insurance, comprising Medicare, Medicaid and other government programs, accounted for 20,063 ICU stays (69.4\%), while private insurance accounted for 8,615 (29.8\%) of ICU stays. This imbalance was considered when interpreting subsequent results, particularly for the insured group. 
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/barplot_insurance-distribution-adjusted.png}
+\caption{Distribution of insurance types (after grouping) among patients included in the study.}\label{insurance-distribution}
+\end{figure}
+
+Insurance status was found to be highly unbalanced within the cohort. Figure \ref{insurance-distribution} illustrates the distribution of insurance groups across included ICU stays. Among 28,916 ICU stays with LOS $>$2 days, only 238 (0.82\%) were classified as self-pay. Government Insurance, comprising Medicare, Medicaid and other government programs, accounted for 20,063 ICU stays (69.4\%), while private insurance accounted for 8,615 (29.8\%) of ICU stays. This imbalance was considered when interpreting subsequent results, particularly for the insured group. 
 
 The distribution of ICU length of stay was strongly right-skewed across all insurance groups, with most stays under 10 days and a few extreme prolonged admissions. Median ICU length of stay was broadly similar across insurance groups, ranging from 5.8 days for Self-pay insurance group to 6.8 days for Private insurance group, although private insurance patients showed slightly greater variability. 
 
@@ -262,6 +290,12 @@ The final analytic cohort consisted of 28,916 adult ICU (age $\geq$18 years) sta
 
 Insurance coverage was dominated by government insurance (69.4\%), followed by private insurance (29.8\%), while self-pay patients represented only 0.82\% (238 ICU stays). Emergency admissions constituted the majority of ICU admissions across all insurance groups, particularly among government-insured patients.
 
+\begin{figure}[h]
+\centering
+\includegraphics[width=1\textwidth]{figures/forest_or-results.png}
+\caption{Unadjusted and adjusted insurance group Odds Ratio comparison with respect to Private insurance group.}\label{fig-or-results}
+\end{figure}
+
 \subsection{Unadjusted association between insurance status and mortality}\label{subsec-results-unadjusted}
 
 In-hospital mortality rates differ across insurance groups. Mortality was 9.2\% among patients with private insurance, 15.2\% among government insured patients, and 17.5\% among self-pay patients. 
@@ -294,7 +328,7 @@ Several limitations of this study should be acknowledged.
 \begin{itemize}
     \item The retrospective observational design precludes causal inference, and residual confounding cannot be entirely excluded. Although we adjusted for several key demographic, admission-related, and clinical variables, unmeasured factors may still influence the observed associations.
     \item While inclusion of the SOFA score allowed adjustment for acute physiological derangement at ICU admission, SOFA does not fully capture all dimensions of baseline vulnerability. In particular, it does not account for chronic comorbidity burden, frailty, functional status, or pre-hospital delays in care, which may be especially relevant when studying insurance-related disparities. 
-    \item To ensure the validity of severity adjustment, analyses incorporating SOFA were restricted to adult ICU stays ($\geq18$ years), as SOFA is not validated in neonatal or paediatric populations. While this restriction improves internal validity, it limits the generalizability of our findings to pediatric and neonatal ICU populations. 
+    \item To ensure the validity of severity adjustment, analyses incorporating SOFA were restricted to adult ICU stays ($\geq18$ years), as SOFA is not validated in neonatal or paediatric populations \cite{10.1001/jamapediatrics.2017.2352}. While this restriction improves internal validity, it limits the generalizability of our findings to pediatric and neonatal ICU populations. 
     \item The self-pay group represented a very small proportion of the cohort, resulting in limited statistical power and wider confidence intervals for estimates involving uninsured patients. Although the association between self-pay status and mortality remained statistically significant after adjustment, the precision of these estimates is limited. 
     \item The outcome measure used was in-hospital mortality rather than ICU-specific mortality. Deaths occurring after transfer out of the ICU may reflect downstream complications or post-ICU care processes and may not be solely attributable to ICU-level factors. 
     \item The government insurance category is heterogeneous, combining Medicare and Medicaid populations with distinct age distributions, socioeconomic characteristics, and health profiles. Grouping these insurance types was necessary for analytical feasibility, but may obscure important within-group differences.
