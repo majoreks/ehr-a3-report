@@ -90,7 +90,7 @@
 
 \begin{document}
 
-\title[Article Title]{Article Title}
+\title[Article Title]{Association Between Insurance Status and Mortality among ICU patients }
 
 %%=============================================================%%
 %% GivenName	-> \fnm{Joergen W.}
@@ -101,19 +101,20 @@
 %%  \sfx{IV}}\email{iauthor@gmail.com}
 %%=============================================================%%
 
-\author*[1,2]{\fnm{First} \sur{Author}}\email{iauthor@gmail.com}
-
-\author[2,3]{\fnm{Second} \sur{Author}}\email{iiauthor@gmail.com}
+\author[1]{\sur{Navdeep Kaur}}\email{navdeep.kaur@estudiants.urv.cat}
 \equalcont{These authors contributed equally to this work.}
 
-\author[1,2]{\fnm{Third} \sur{Author}}\email{iiiauthor@gmail.com}
+\author[1]{\sur{Laia Fortuny Parull}}\email{laia.fortuny@fundacio.urv.cat}
 \equalcont{These authors contributed equally to this work.}
 
-\affil*[1]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{100190}, \state{State}, \country{Country}}}
+\author[1]{\sur{Szymon Majorek}}\email{szymonpawel.majorek@estudiants.urv.cat}
+\equalcont{These authors contributed equally to this work.}
 
-\affil[2]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{10587}, \state{State}, \country{Country}}}
+\affil[1]{\orgdiv{School of Engineering}, \orgname{Universitat Rovira i Virgili}, \orgaddress{\city{Tarragona}, \postcode{43007}, \country{Spain}}}
 
-\affil[3]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{610101}, \state{State}, \country{Country}}}
+% \affil[2]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{10587}, \state{State}, \country{Country}}}
+
+% \affil[3]{\orgdiv{Department}, \orgname{Organization}, \orgaddress{\street{Street}, \city{City}, \postcode{610101}, \state{State}, \country{Country}}}
 
 %%==================================%%
 %% Sample for unstructured abstract %%
@@ -141,457 +142,172 @@
 
 \maketitle
 
-\section{Introduction}\label{sec1}
+\section{Introduction}\label{sec-introduction}
+\subsection{Context}\label{subsec-introduction-context}
 
-The Introduction section, of referenced text \cite{bib1} expands on the background of the work (some overlap with the Abstract is acceptable). The introduction should not include subheadings.
+Health insurance status is widely recognized as an important factor influencing health outcomes, and disparities in insurance coverage can lead to inequalities in care for critically ill patients \cite{1_Park2022EffectSESInsuranceMortalityICU}. Several studies conducted in the United States \cite{2_Mackenbach1997SocioeconomicInequalitiesWesternEurope} have shown that uninsured patients admitted to the intensive care unit (ICU) tend to have higher mortality rates than those with insurance. Being uninsured has also been linked to receiving fewer critical care interventions and overall worse clinical outcomes. For instance, a large multi-hospital cohort study by Lyon et al. reported that uninsured critically ill adults had a significantly higher 30-day mortality rate and underwent fewer medical procedures, even after accounting for illness severity \cite{3_Lyon2011InsuranceMortalityICU}. These findings suggest that insurance coverage may play a significant role in both the delivery of critical care and patient outcomes \cite{1_Park2022EffectSESInsuranceMortalityICU,2_Mackenbach1997SocioeconomicInequalitiesWesternEurope,3_Lyon2011InsuranceMortalityICU}.
 
-Springer Nature does not impose a strict layout as standard however authors are advised to check the individual requirements for the journal they are planning to submit to as there may be journal-level preferences. When preparing your text please also be aware that some stylistic choices are not supported in full text XML (publication version), including coloured font. These will not be replicated in the typeset article if it is accepted. 
+However, existing evidence has some limitations. Many earlier analyses were single-center or did not fully account for illness severity or other confounding factors, as indicated in a systematic review by the American Thoracic Society \cite{4_doi:10.1164/rccm.200902-0281ST}. There is also variability across different healthcare systems. For instance, some studies in universal coverage settings have shown smaller outcome differences by socioeconomic status. This leaves a gap in understanding \textbf{whether insurance status, per se, independently influences ICU mortality} when examined in a large, detailed clinical dataset. Clarifying this association is important because if uninsured (\textit{self-pay}) ICU patients have worse outcomes, it shows an equity issue with potential policy and clinical implications. It could motivate interventions to improve access or quality of care for vulnerable populations in critical care.
 
-\section{Results}\label{sec2}
+\subsection{Research Question}\label{subsec-introduction-research_question}
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+In this project, we want to evaluate the association between patients’ insurance status and in-hospital mortality among ICU patients. The research question is: 
+\begin{quote}
+Is self-pay status (lack of insurance) associated with in-hospital mortality among ICU stays $>48$ hours?   
+\end{quote}
+Using the MIMIC-III database, we will conduct a retrospective observational study including ICU admissions with a length of stay greater than 48 hours. Insurance status will be classified as self-pay versus insured. The primary outcome will be ICU mortality. The main objectives are to describe the distribution of insurance status among ICU patients with prolonged stays and to assess whether self-pay status is associated with increased ICU mortality compared to insured patients.  
 
-\section{This is an example for first level head---section head}\label{sec3}
+\textbf{Hypothesis}: We hypothesize that uninsured ICU patients will show higher mortality risk compared to insured patients, possibly reflecting differences in timely access to care or in-hospital treatment intensity. 
 
-\subsection{This is an example for second level head---subsection head}\label{subsec2}
+The project builds on existing work by using the MIMIC-III database to examine the association between insurance status and in-hospital mortality. We include a broad ICU population and account for differences in baseline illness severity using established severity-of-illness measures to reduce confounding. Using a retrospective design, ICU admissions from MIMIC-III are analyzed to compare mortality outcomes between uninsured and insured patients. Moreover, cohort characteristics are summarized, and risk-adjusted analyses are performed to better isolate the relationship between insurance status and ICU survival. 
 
-\subsubsection{This is an example for third level head---subsubsection head}\label{subsubsec2}
+\subsection{Assumptions}\label{subsec-introduction-assumptions}
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. 
+By relying on $HOSPITAL\_EXPIRE\_FLAG$, we assume that the clinically relevant endpoint for this project is death during the index hospitalization rather than death occurring specifically within the ICU. However, because ICU and post-ICU care are part of the same care continuum for prolonged ICU stays, in-hospital mortality remains a meaningful endpoint for evaluating disparities.
 
-\section{Equations}\label{sec4}
+By limiting the analysis to adult ICU stays, we assume that the association between insurance status and mortality observed in adults may not necessarily generalize to neonatal or pediatric populations. However, this restriction improves internal validity by avoiding heterogeneous patient groups and by enabling meaningful adjustment for illness severity using validated adult scoring systems. 
 
-Equations in \LaTeX\ can either be inline or on-a-line by itself (``display equations''). For
-inline equations use the \verb+$...$+ commands. E.g.: The equation
-$H\psi = E \psi$ is written via the command \verb+$H \psi = E \psi$+.
+\section{Materials and Methods}\label{sec-materials_methods}
+\subsection{Study Design and Data Source}\label{subsec-materials_methods-study_design}
 
-For display equations (with auto generated equation numbers)
-one can use the equation or align environments:
-\begin{equation}
-\|\tilde{X}(k)\|^2 \leq\frac{\sum\limits_{i=1}^{p}\left\|\tilde{Y}_i(k)\right\|^2+\sum\limits_{j=1}^{q}\left\|\tilde{Z}_j(k)\right\|^2 }{p+q}.\label{eq1}
-\end{equation}
-where,
-\begin{align}
-D_\mu &=  \partial_\mu - ig \frac{\lambda^a}{2} A^a_\mu \nonumber \\
-F^a_{\mu\nu} &= \partial_\mu A^a_\nu - \partial_\nu A^a_\mu + g f^{abc} A^b_\mu A^a_\nu \label{eq2}
-\end{align}
-Notice the use of \verb+\nonumber+ in the align environment at the end
-of each line, except the last, so as not to produce equation numbers on
-lines where no equation numbers are required. The \verb+\label{}+ command
-should only be used at the last line of an align environment where
-\verb+\nonumber+ is not used.
-\begin{equation}
-Y_\infty = \left( \frac{m}{\textrm{GeV}} \right)^{-3}
-    \left[ 1 + \frac{3 \ln(m/\textrm{GeV})}{15}
-    + \frac{\ln(c_2/5)}{15} \right]
-\end{equation}
-The class file also supports the use of \verb+\mathbb{}+, \verb+\mathscr{}+ and
-\verb+\mathcal{}+ commands. As such \verb+\mathbb{R}+, \verb+\mathscr{R}+
-and \verb+\mathcal{R}+ produces $\mathbb{R}$, $\mathscr{R}$ and $\mathcal{R}$
-respectively (refer Subsubsection~\ref{subsubsec2}).
+We conducted a retrospective observational cohort study using data from the Medical Information Mart for Intensive Care (MIMIC-III) database \cite{5_PhysioNet-mimiciii-1.4}. MIMIC-III is a large, single-center database comprising de-identified health records for ICU admissions at Beth Israel Deaconess Medical Center in Boston, USA. The database includes detailed information on ICU stays, including patient demographics, hospital admissions data, ICU unit details, diagnoses, and outcomes. The dataset allowed us to examine insurance status and outcomes across a diverse ICU population. The study design could be understood as an observational cohort analysis where the exposure of interest is insurance status, and the outcome is in-hospital mortality. No experimental interventions were applied, as the project solely involved analysis of existing electronic health records. All analyses were ultimately restricted to adult ICU stays to ensure validity of severity adjustment.
 
-\section{Tables}\label{sec5}
+\subsection{Cohort Selection}\label{subsec-materials_methods-cohort_selection}
 
-Tables can be inserted via the normal table and tabular environment. To put
-footnotes inside tables you should use \verb+\footnotetext[]{...}+ tag.
-The footnote appears just below the table itself (refer Tables~\ref{tab1} and \ref{tab2}). 
-For the corresponding footnotemark use \verb+\footnotemark[...]+
+The study cohort consisted of ICU stays meeting specific inclusion criteria to ensure a focus on substantial ICU admissions. Initially, all ICU stays with an ICU length of stay (LOS) greater than 2 days (i.e., more than 48 hours) in the MIMIC-III database. This threshold was chosen to focus on relatively prolonged ICU admissions, likely reflecting serious critical illness.
 
-\begin{table}[h]
-\caption{Caption text}\label{tab1}%
-\begin{tabular}{@{}llll@{}}
-\toprule
-Column 1 & Column 2  & Column 3 & Column 4\\
-\midrule
-row 1    & data 1   & data 2  & data 3  \\
-row 2    & data 4   & data 5\footnotemark[1]  & data 6  \\
-row 3    & data 7   & data 8  & data 9\footnotemark[2]  \\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote. This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. This is an example of table footnote.}
-\end{table}
+For the primary analyses incorporating illness severity, the cohort was restricted to adult ICU stays (age more than 18 years). This restriction was applied because severity-of-illness scores such as SOFA are not validated in neonatal or pediatric populations and showed substantial missingness in younger patients. If a patient had more than one ICU stay that met the LOS $> 2$ days criterion, each ICU stay was treated as a separate observation.
 
-\noindent
-The input format for the above table is as follows:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{table}[<placement-specifier>]
-\caption{<table-caption>}\label{<table-label>}%
-\begin{tabular}{@{}llll@{}}
-\toprule
-Column 1 & Column 2 & Column 3 & Column 4\\
-\midrule
-row 1 & data 1 & data 2	 & data 3 \\
-row 2 & data 4 & data 5\footnotemark[1] & data 6 \\
-row 3 & data 7 & data 8	 & data 9\footnotemark[2]\\
-\botrule
-\end{tabular}
-\footnotetext{Source: This is an example of table footnote. 
-This is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.
-This is an example of table footnote.}
-\footnotetext[2]{Example for a second table footnote. 
-This is an example of table footnote.}
-\end{table}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-
-\begin{table}[h]
-\caption{Example of a lengthy table which is set to full textwidth}\label{tab2}
-\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]} & \multicolumn{3}{@{}c@{}}{Element 2\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Project & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3  & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$\\
-Element 4  & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$\\
-\botrule
-\end{tabular*}
-\footnotetext{Note: This is an example of table footnote. This is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{Example for a first table footnote.}
-\footnotetext[2]{Example for a second table footnote.}
-\end{table}
-
-In case of double column layout, tables which do not fit in single column width should be set to full text width. For this, you need to use \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ instead of \verb+\begin{table}+ \verb+...+ \verb+\end{table}+ environment. Lengthy tables which do not fit in textwidth should be set as rotated table. For this, you need to use \verb+\begin{sidewaystable}+ \verb+...+ \verb+\end{sidewaystable}+ instead of \verb+\begin{table*}+ \verb+...+ \verb+\end{table*}+ environment. This environment puts tables rotated to single column width. For tables rotated to double column width, use \verb+\begin{sidewaystable*}+ \verb+...+ \verb+\end{sidewaystable*}+.
-
-\begin{sidewaystable}
-\caption{Tables which are too long to fit, should be written using the ``sidewaystable'' environment as shown here}\label{tab3}
-\begin{tabular*}{\textheight}{@{\extracolsep\fill}lcccccc}
-\toprule%
-& \multicolumn{3}{@{}c@{}}{Element 1\footnotemark[1]}& \multicolumn{3}{@{}c@{}}{Element\footnotemark[2]} \\\cmidrule{2-4}\cmidrule{5-7}%
-Projectile & Energy	& $\sigma_{calc}$ & $\sigma_{expt}$ & Energy & $\sigma_{calc}$ & $\sigma_{expt}$ \\
-\midrule
-Element 3 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 4 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-Element 5 & 990 A & 1168 & $1547\pm12$ & 780 A & 1166 & $1239\pm100$ \\
-Element 6 & 500 A & 961  & $922\pm10$  & 900 A & 1268 & $1092\pm40$ \\
-\botrule
-\end{tabular*}
-\footnotetext{Note: This is an example of table footnote this is an example of table footnote this is an example of table footnote this is an example of~table footnote this is an example of table footnote.}
-\footnotetext[1]{This is an example of table footnote.}
-\end{sidewaystable}
-
-\section{Figures}\label{sec6}
-
-As per the \LaTeX\ standards you need to use eps images for \LaTeX\ compilation and \verb+pdf/jpg/png+ images for \verb+PDFLaTeX+ compilation. This is one of the major difference between \LaTeX\ and \verb+PDFLaTeX+. Each image should be from a single input .eps/vector image file. Avoid using subfigures. The command for inserting images for \LaTeX\ and \verb+PDFLaTeX+ can be generalized. The package used to insert images in \verb+LaTeX/PDFLaTeX+ is the graphicx package. Figures can be inserted via the normal figure environment as shown in the below example:
-
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{figure}[<placement-specifier>]
-\centering
-\includegraphics{<eps-file>}
-\caption{<figure-caption>}\label{<figure-label>}
-\end{figure}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
+\textbf{Exclusion criteria}: We excluded ICU stays with LOS $\leq 2$ days as noted. In MIMIC-III, each ICU stay record was linked to a hospital admission record and a patient record. We merged the ICU stay data with the hospital admissions table to retrieve insurance information and outcomes, and with the patient's demographics details to retrieve characteristics like gender and ethnicity. We verified that all ICU stays in our filtered cohort had complete information for insurance type and hospital outcome. The merging and filtering process yielded a final analytic cohort of ICU stays that satisfied the inclusion criteria. 
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.9\textwidth]{fig.eps}
-\caption{This is a widefig. This is an example of long caption this is an example of long caption  this is an example of long caption this is an example of long caption}\label{fig1}
+\includegraphics[width=0.4\textwidth]{figures/ehr-cohort_selection_flow.png}
+\caption{Flowchart of cohort selection from the MIMIC-III database. ICU stays with a length of stay greater than 2 days were included in the final analytic cohort.}\label{ehr-cohort_selection}
 \end{figure}
 
-In case of double column layout, the above format puts figure captions/images to single column width. To get spanned images, we need to provide \verb+\begin{figure*}+ \verb+...+ \verb+\end{figure*}+.
+\subsection{Data extraction procedure}\label{subsec-materials_methods-data_extraction}
 
-For sample purpose, we have included the width of images in the optional argument of \verb+\includegraphics+ tag. Please ignore this. 
+Cohort data were extracted from the MIMIC-III relational database using Structured Query Language (SQL). First, ICU admissions were identified from the $ICUSTAYS$ table and restricted to prolonged stays by applying a length-of-stay criterion ($LOS > 2 days$). Second, eligible ICU stays were linked to the corresponding hospital admissions and patient records by joining $ICUSTAYS$ with $ADMISSIONS$ on the hospital admission identifier ($HADM\_ID$) to obtain insurance status and in-hospital mortality, and with $PATIENTS$ on the patient identifier ($SUBJECT\_ID$) to obtain demographic characteristics (e.g., gender, and ethnicity, where available). Finally, the analytic dataset was restricted to records with complete information for the primary exposure (insurance category) and outcome (in-hospital mortality). As these variables are routinely recorded for hospital admissions in MIMIC-III, no substantial loss of observations occurred after linkage.
 
-\section{Algorithms, Program codes and Listings}\label{sec7}
+ICD-9 diagnosis codes were extracted from $DIAGNOSES\_ICD$ for each admission to capture comorbidities and acute diagnoses. These codes were used to derive comorbidity indicators for risk adjustment and to assess case-mix differences between uninsured and insured patients. The resulting cohort consisted of ICU stays with an assigned insurance category, patient demographics, ICU unit information, diagnosis/comorbidity profiles, and a binary in-hospital mortality outcome.
 
-Packages \verb+algorithm+, \verb+algorithmicx+ and \verb+algpseudocode+ are used for setting algorithms in \LaTeX\ using the format:
+Illness severity at ICU admission was assessed using the Sequential Organ Failure Assessment (SOFA) score \cite{6_johnson2018mimic}, derived from routinely collected physiological and laboratory measurements recorded during the early ICU stay. SOFA scores were used to adjust for acute illness severity in multivariable analyses.
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{verbatim}
-\begin{algorithm}
-\caption{<alg-caption>}\label{<alg-label>}
-\begin{algorithmic}[1]
-. . .
-\end{algorithmic}
-\end{algorithm}
-\end{verbatim}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
+\subsection{Data preprocessing and variable definitions}\label{subsec-materials_methods-data_preprocessing_variable}
 
-You may refer above listed package documentations for more details before setting \verb+algorithm+ environment. For program codes, the ``verbatim'' package is required and the command to be used is \verb+\begin{verbatim}+ \verb+...+ \verb+\end{verbatim}+. 
+After cohort extraction, data preprocessing and exploratory analysis were conducted. Continuous and categorical variables were reviewed for completeness, plausibility, and appropriate coding prior to analysis. 
 
-Similarly, for \verb+listings+, use the \verb+listings+ package. \verb+\begin{lstlisting}+ \verb+...+ \verb+\end{lstlisting}+ is used to set environments similar to \verb+verbatim+ environment. Refer to the \verb+lstlisting+ package documentation for more details.
+The primary outcome variable (in-hospital mortality) was defined using the $HOSPITAL\_EXPIRE\_FLAG$ variable and treated as a binary outcome (1 = died during hospitalization, 0 = survived to discharge). Insurance status, which was originally recorded as multiple categories in the $ADMISSIONS$ table, was recorded into three clinically interpretable groups: Private, Government (including Medicare, Medicaid, and other government insurance), and self-pay (uninsured). This grouping was performed to improve interpretability and statistical stability, given the small number of uninsured ICU stays.
 
-A fast exponentiation procedure:
+Demographic variables included sex, age and ethnicity. Due to the de-identification procedures in MIMIC-III, ages above 89 years are artificially shifted. To avoid distortion from implausible values, age was capped at 89 years and used as a continuous variable in adjusted analysis. Analyses incorporating illness severity were restricted to patients aged $\geq$18 years. Sex was coded as male or female. Ethnicity entries in MIMIC-III are highly granular, therefore, ethnicity was grouped into broader categories (white, black, hispanic/latino, asian, other and unknown) to reduce sparsity and improve interpretability. 
 
-\lstset{texcl=true,basicstyle=\small\sf,commentstyle=\small\rm,mathescape=true,escapeinside={(*}{*)}}
-\begin{lstlisting}
-begin
-  for $i:=1$ to $10$ step $1$ do
-      expt($2,i$);  
-      newline() od                (*\textrm{Comments will be set flush to the right margin}*)
-where
-proc expt($x,n$) $\equiv$
-  $z:=1$;
-  do if $n=0$ then exit fi;
-     do if odd($n$) then exit fi;                 
-        comment: (*\textrm{This is a comment statement;}*)
-        $n:=n/2$; $x:=x*x$ od;
-     { $n>0$ };
-     $n:=n-1$; $z:=z*x$ od;
-  print($z$). 
-end
-\end{lstlisting}
+Variables related to admission included admission type (emergency, urgent, or elective), admission location, and ICU unit type. These variables were included to characterize the cohort and adjust for clinical context. 
 
-\begin{algorithm}
-\caption{Calculate $y = x^n$}\label{algo1}
-\begin{algorithmic}[1]
-\Require $n \geq 0 \vee x \neq 0$
-\Ensure $y = x^n$ 
-\State $y \Leftarrow 1$
-\If{$n < 0$}\label{algln2}
-        \State $X \Leftarrow 1 / x$
-        \State $N \Leftarrow -n$
-\Else
-        \State $X \Leftarrow x$
-        \State $N \Leftarrow n$
-\EndIf
-\While{$N \neq 0$}
-        \If{$N$ is even}
-            \State $X \Leftarrow X \times X$
-            \State $N \Leftarrow N / 2$
-        \Else[$N$ is odd]
-            \State $y \Leftarrow y \times X$
-            \State $N \Leftarrow N - 1$
-        \EndIf
-\EndWhile
-\end{algorithmic}
-\end{algorithm}
+Illness severity was quantified using the SOFA score. Remaining missing SOFA values were imputed using the cohort median, and a binary indicator variable reflecting SOFA missingness was included in adjusted models to preserve information associated with the presence or absence of recorded severity data. 
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{minipage}{\hsize}%
-\lstset{frame=single,framexleftmargin=-1pt,framexrightmargin=-17pt,framesep=12pt,linewidth=0.98\textwidth,language=pascal}% Set your language (you can change the language for each code-block optionally)
-%%% Start your code-block
-\begin{lstlisting}
-for i:=maxint to 0 do
-begin
-{ do nothing }
-end;
-Write('Case insensitive ');
-Write('Pascal keywords.');
-\end{lstlisting}
-\end{minipage}
+\subsection{Exploratory data analysis}\label{subsec-materials_methods-eda}
 
-\section{Cross referencing}\label{sec8}
+Descriptive analysis was performed to characterize the study's cohort overall and stratified by insurance groups. Categorical variables were summarized using counts and percentages, and continuous variables were summarized using medians and interquartile ranges due to non-normal distributions.
 
-Environments such as figure, table, equation and align can have a label
-declared via the \verb+\label{#label}+ command. For figures and table
-environments use the \verb+\label{}+ command inside or just
-below the \verb+\caption{}+ command. You can then use the
-\verb+\ref{#label}+ command to cross-reference them. As an example, consider
-the label declared for Figure~\ref{fig1} which is
-\verb+\label{fig1}+. To cross-reference it, use the command 
-\verb+Figure \ref{fig1}+, for which it comes up as
-``Figure~\ref{fig1}''. 
+Insurance status was found to be highly unbalanced within the cohort. Among 28,916 ICU stays with LOS $>$2 days, only 238 (0.82\%) were classified as self-pay. Government Insurance, comprising Medicare, Medicaid and other government programs, accounted for 20,063 ICU stays (69.4\%), while private insurance accounted for 8,615 (29.8\%) of ICU stays. This imbalance was considered when interpreting subsequent results, particularly for the insured group. 
 
-To reference line numbers in an algorithm, consider the label declared for the line number 2 of Algorithm~\ref{algo1} is \verb+\label{algln2}+. To cross-reference it, use the command \verb+\ref{algln2}+ for which it comes up as line~\ref{algln2} of Algorithm~\ref{algo1}.
+The distribution of ICU length of stay was strongly right-skewed across all insurance groups, with most stays under 10 days and a few extreme prolonged admissions. Median ICU length of stay was broadly similar across insurance groups, ranging from 5.8 days for Self-pay insurance group to 6.8 days for Private insurance group, although private insurance patients showed slightly greater variability. 
 
-\subsection{Details on reference citations}\label{subsec7}
+Demographic and admission characteristics differed across insurance groups. Emergency admissions dominated across all groups, but government-insured patients accounted for the majority of emergency ICU admissions, whereas private insurance patients were more frequently associated with elective admissions and referral-based admission locations. These differences suggested potential confounding by admission context and illness severity, motivating adjusted analysis. 
 
-Standard \LaTeX\ permits only numerical citations. To support both numerical and author-year citations this template uses \verb+natbib+ \LaTeX\ package. For style guidance please refer to the template user manual.
+\subsection{Statistical analysis}\label{subsec-materials_methods-statistical_analysis}
 
-Here is an example for \verb+\cite{...}+: \cite{bib1}. Another example for \verb+\citep{...}+: \citep{bib2}. For author-year citation mode, \verb+\cite{...}+ prints Jones et al. (1990) and \verb+\citep{...}+ prints (Jones et al., 1990).
+The primary analysis evaluated the association between insurance status and in-hospital mortality. First, unadjusted mortality rates were calculated for each insurance group. Differences in mortality across insurance groups were assessed using Pearson’s chi-squared test. 
 
-All cited bib entries are printed at the end of this article: \cite{bib3}, \cite{bib4}, \cite{bib5}, \cite{bib6}, \cite{bib7}, \cite{bib8}, \cite{bib9}, \cite{bib10}, \cite{bib11}, \cite{bib12} and \cite{bib13}.
+Secondly, unadjusted logistic regression models were fitted with in-hospital mortality as the dependent variable and insurance group as the independent variable, using private insurance as the reference category. Odds ratio (ORs) and 95\% confidence intervals (CIs) were derived by exponentiation model coefficients.
 
-\section{Examples for theorem like environments}\label{sec10}
+\textbf{Logistic regression:}
+\[
+\log\left(\frac{1-p}{p}\right)
+= \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \cdots + \beta_k X_k
+\]
 
-For theorem like environments, we require \verb+amsthm+ package. There are three types of predefined theorem styles exists---\verb+thmstyleone+, \verb+thmstyletwo+ and \verb+thmstylethree+ 
+\textbf{Odds ratio:}
+\[
+\mathrm{OR}_j = e^{\beta_j}
+\]
 
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
-\bigskip
-\begin{tabular}{|l|p{19pc}|}
-\hline
-\verb+thmstyleone+ & Numbered, theorem head in bold font and theorem text in italic style \\\hline
-\verb+thmstyletwo+ & Numbered, theorem head in roman font and theorem text in italic style \\\hline
-\verb+thmstylethree+ & Numbered, theorem head in bold font and theorem text in roman style \\\hline
-\end{tabular}
-\bigskip
-%%=============================================%%
-%% For presentation purpose, we have included  %%
-%% \bigskip command. Please ignore this.       %%
-%%=============================================%%
+\textbf{Confidence intervals}
+\[
+\beta_j \pm 1.96 \cdot \mathrm{SE}(\beta_j)
+\]
 
-For mathematics journals, theorem styles can be included as shown in the following examples:
+\textbf{95\% CI for the odds ratio:}
+\[
+\mathrm{CI}_{95\%}(\mathrm{OR}_j)
+=
+\left(
+e^{\beta_j - 1.96 \cdot \mathrm{SE}(\beta_j)},
+\;
+e^{\beta_j + 1.96 \cdot \mathrm{SE}(\beta_j)}
+\right)
+\]
 
-\begin{theorem}[Theorem subhead]\label{thm1}
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. Example theorem text. Example theorem text. Example theorem text. Example theorem text. 
-Example theorem text. 
-\end{theorem}
+To account for potential confounding, multivariable logistic regression models were fitted with insurance group as the main exposure of interest. The adjusted models included age (capped at 89 years), sex, ethnicity group, admission type, and illness severity measured using the SOFA score. A binary indicator of SOFA missingness was also included to account for potential systematic differences associated with missing severity data. Covariates were selected a priori based on clinical relevance and prior literature as factors associated with both insurance status and mortality risk. 
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+All statistical tests were two-sided, and statistical significance was defined as a p-value $<$ 0.05.
 
-\begin{proposition}
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-Example proposition text. Example proposition text. Example proposition text. Example proposition text. Example proposition text. 
-\end{proposition}
+\section{Results}\label{sec-results}
+\subsection{Cohort characteristics}\label{subsec-results-cohort}
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+The final analytic cohort consisted of 28,916 adult ICU (age $\geq$18 years) stays with LOS greater than 2 days. The cohort was predominantly older, with most patients aged over 50 years. Sex distribution was approximately balanced between males and females. Many patients were classified as white, although other ethnic groups were represented after regrouping. 
 
-\begin{example}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{example}
+Insurance coverage was dominated by government insurance (69.4\%), followed by private insurance (29.8\%), while self-pay patients represented only 0.82\% (238 ICU stays). Emergency admissions constituted the majority of ICU admissions across all insurance groups, particularly among government-insured patients.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+\subsection{Unadjusted association between insurance status and mortality}\label{subsec-results-unadjusted}
 
-\begin{remark}
-Phasellus adipiscing semper elit. Proin fermentum massa
-ac quam. Sed diam turpis, molestie vitae, placerat a, molestie nec, leo. Maecenas lacinia. Nam ipsum ligula, eleifend
-at, accumsan nec, suscipit a, ipsum. Morbi blandit ligula feugiat magna. Nunc eleifend consequat lorem. 
-\end{remark}
+In-hospital mortality rates differ across insurance groups. Mortality was 9.2\% among patients with private insurance, 15.2\% among government insured patients, and 17.5\% among self-pay patients. 
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+Pearson's chi-squared test demonstrated a highly significant association between insurance group and in-hospital mortality ($p < 2.2 * 10^{16}$) indicating that mortality rates were not independent of insurance status.
 
-\begin{definition}[Definition sub head]
-Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. Example definition text. 
-\end{definition}
+In unadjusted logistic regression analysis, both government insurance and self-pay status were associated with higher odds of in-hospital mortality compared with private insurance. Government-insured patients had 42\% higher odds of in-hospital death OR 1.42, (95\% CI 1.31–1.53), while self-pay patients had 72\% higher odds of death OR 1.72, (95\% CI 1.22-2.38). The confidence interval for the self-pay group was notably wider, reflecting reduced precision due to the small sample size.
 
-Additionally a predefined ``proof'' environment is available: \verb+\begin{proof}+ \verb+...+ \verb+\end{proof}+. This prints a ``Proof'' head in italic font style and the ``body text'' in roman font style with an open square at the end of each proof environment. 
+\subsection{Adjusted association between insurance status and mortality}\label{subsec-results-adjusted}
 
-\begin{proof}
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
+After adjustment for age, sex, ethnicity, admission type, illness severity (SOFA score), and SOFA missingness, the association between government insurance and in-hospital mortality was no longer statistically significant (adjusted $OR \approx 0.98$, $p = 0.62$). This attenuation suggests that the higher unadjusted mortality observed among government-insured patients was largely explained by differences in patient demographics and admission context, particularly age and emergency admission status.
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text. Sample body text.
+In contrast, self-pay status remained independently associated with increased odds of in-hospital mortality after adjustment (adjusted $OR > 1$, $p < 0.001$). Although estimates for the self-pay group remained imprecise due to small numbers, the persistence of the association after adjustment indicates that lack of insurance may be associated with worse outcomes beyond measured demographic and admission-related factors. 
 
-\begin{proof}[Proof of Theorem~{\upshape\ref{thm1}}]
-Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. Example for proof text. 
-\end{proof}
+Age, emergency or urgent admission type, and higher SOFA scores were strong independent predictors of in-hospital mortality. Each unit increase in SOFA score was associated with substantially higher odds of death. Interestingly, the indicator for missing SOFA values was also independently associated with mortality, suggesting that SOFA missingness may reflect clinically relevant differences in patient profiles.
 
-\noindent
-For a quote environment, use \verb+\begin{quote}...\end{quote}+
-\begin{quote}
-Quoted text example. Aliquam porttitor quam a lacus. Praesent vel arcu ut tortor cursus volutpat. In vitae pede quis diam bibendum placerat. Fusce elementum
-convallis neque. Sed dolor orci, scelerisque ac, dapibus nec, ultricies ut, mi. Duis nec dui quis leo sagittis commodo.
-\end{quote}
+\section{Discussion}\label{sec-discussion}
 
-Sample body text. Sample body text. Sample body text. Sample body text. Sample body text (refer Figure~\ref{fig1}). Sample body text. Sample body text. Sample body text (refer Table~\ref{tab3}). 
+In this retrospective observational cohort study using the MIMIC-III database, we evaluated the association between insurance status and in-hospital mortality among ICU patients with prolonged ICU stays. Our findings show that insurance status is strongly associated with mortality in unadjusted analyses. However, this association is partially attenuated after adjustment for demographic, admission context and illness severity using the SOFA score. Specifically, while government insurance was associated with higher mortality in unadjusted models, this association was no longer statistically significant after adjustment. In contrast, self-pay (uninsured) status remained independently associated with increased odds of in-hospital mortality even after accounting for key confounders. 
 
-\section{Methods}\label{sec11}
+\subsection{Interpretation of main findings}\label{subsec-discussion-interpretation_main}
 
-Topical subheadings are allowed. Authors must ensure that their Methods section includes adequate experimental and characterization data necessary for others in the field to reproduce their work. Authors are encouraged to include RIIDs where appropriate. 
+The attenuation of the association between government insurance and mortality after adjustment suggests that the higher unadjusted mortality observed in this group is largely explained by differences in patient characteristics and clinical context rather than insurance coverage itself. Government-insured patients in our cohort were older and more frequently admitted under emergency or urgent circumstances, both of which are well-established predictors of poor outcomes in critically ill patients.  
 
-\textbf{Ethical approval declarations} (only required where applicable) Any article reporting experiment/s carried out on (i)~live vertebrate (or higher invertebrates), (ii)~humans or (iii)~human samples must include an unambiguous statement within the methods section that meets the following requirements: 
+In contrast, the persistence of an association between self-pay status and increased in-hospital mortality after adjustment including SOFA raises important concerns regarding health equity. Although the number of uninsured ICU patients in this cohort was small, the fact that the effect did not disappear after adjusting for age, sex, ethnicity, and admission type suggests that lack of insurance may be associated with additional unmeasured factors influencing outcomes. These may include delayed presentation to care, barriers to timely interventions, differences in care intensity, or broader social determinants of health that are not captured in administrative or clinical variables. 
 
-\begin{enumerate}[1.]
-\item Approval: a statement which confirms that all experimental protocols were approved by a named institutional and/or licensing committee. Please identify the approving body in the methods section
+\subsection{Limitations}\label{subsec-discussion-limitations}
 
-\item Accordance: a statement explicitly saying that the methods were carried out in accordance with the relevant guidelines and regulations
-
-\item Informed consent (for experiments involving humans or human tissue samples): include a statement confirming that informed consent was obtained from all participants and/or their legal guardian/s
-\end{enumerate}
-
-If your manuscript includes potentially identifying patient/participant information, or if it describes human transplantation research, or if it reports results of a clinical trial then  additional information will be required. Please visit (\url{https://www.nature.com/nature-research/editorial-policies}) for Nature Portfolio journals, (\url{https://www.springer.com/gp/authors-editors/journal-author/journal-author-helpdesk/publishing-ethics/14214}) for Springer Nature journals, or (\url{https://www.biomedcentral.com/getpublished/editorial-policies\#ethics+and+consent}) for BMC.
-
-\section{Discussion}\label{sec12}
-
-Discussions should be brief and focused. In some disciplines use of Discussion or `Conclusion' is interchangeable. It is not mandatory to use both. Some journals prefer a section `Results and Discussion' followed by a section `Conclusion'. Please refer to Journal-level guidance for any specific requirements. 
-
-\section{Conclusion}\label{sec13}
-
-Conclusions may be used to restate your hypothesis or research question, restate your major findings, explain the relevance and the added value of your work, highlight any limitations of your study, describe future directions for research and recommendations. 
-
-In some disciplines use of Discussion or 'Conclusion' is interchangeable. It is not mandatory to use both. Please refer to Journal-level guidance for any specific requirements. 
-
-\backmatter
-
-\bmhead{Supplementary information}
-
-If your article has accompanying supplementary file/s please state so here. 
-
-Authors reporting data from electrophoretic gels and blots should supply the full unprocessed scans for key as part of their Supplementary information. This may be requested by the editorial team/s if it is missing.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\bmhead{Acknowledgements}
-
-Acknowledgements are not compulsory. Where included they should be brief. Grant or contribution numbers may be acknowledged.
-
-Please refer to Journal-level guidance for any specific requirements.
-
-\section*{Declarations}
-
-Some journals require declarations to be submitted in a standardised format. Please check the Instructions for Authors of the journal to which you are submitting to see if you need to complete this section. If yes, your manuscript must contain the following sections under the heading `Declarations':
-
+Several limitations of this study should be acknowledged.
 \begin{itemize}
-\item Funding
-\item Conflict of interest/Competing interests (check journal-specific guidelines for which heading to use)
-\item Ethics approval and consent to participate
-\item Consent for publication
-\item Data availability 
-\item Materials availability
-\item Code availability 
-\item Author contribution
+    \item The retrospective observational design precludes causal inference, and residual confounding cannot be entirely excluded. Although we adjusted for several key demographic, admission-related, and clinical variables, unmeasured factors may still influence the observed associations.
+    \item While inclusion of the SOFA score allowed adjustment for acute physiological derangement at ICU admission, SOFA does not fully capture all dimensions of baseline vulnerability. In particular, it does not account for chronic comorbidity burden, frailty, functional status, or pre-hospital delays in care, which may be especially relevant when studying insurance-related disparities. 
+    \item To ensure the validity of severity adjustment, analyses incorporating SOFA were restricted to adult ICU stays ($\geq18$ years), as SOFA is not validated in neonatal or paediatric populations. While this restriction improves internal validity, it limits the generalizability of our findings to pediatric and neonatal ICU populations. 
+    \item The self-pay group represented a very small proportion of the cohort, resulting in limited statistical power and wider confidence intervals for estimates involving uninsured patients. Although the association between self-pay status and mortality remained statistically significant after adjustment, the precision of these estimates is limited. 
+    \item The outcome measure used was in-hospital mortality rather than ICU-specific mortality. Deaths occurring after transfer out of the ICU may reflect downstream complications or post-ICU care processes and may not be solely attributable to ICU-level factors. 
+    \item The government insurance category is heterogeneous, combining Medicare and Medicaid populations with distinct age distributions, socioeconomic characteristics, and health profiles. Grouping these insurance types was necessary for analytical feasibility, but may obscure important within-group differences.
+    \item MIMIC-III is derived from a single tertiary academic medical centre, which may limit the generalizability of the findings to other hospitals, healthcare systems, or policy contexts. 
 \end{itemize}
 
-\noindent
-If any of the sections are not relevant to your manuscript, please include the heading and write `Not applicable' for that section. 
+\section{Conclusions}\label{sec-conclusions}
 
-%%===================================================%%
-%% For presentation purpose, we have included        %%
-%% \bigskip command. Please ignore this.             %%
-%%===================================================%%
-\bigskip
-\begin{flushleft}%
-Editorial Policies for:
-
-\bigskip\noindent
-Springer journals and proceedings: \url{https://www.springer.com/gp/editorial-policies}
-
-\bigskip\noindent
-Nature Portfolio journals: \url{https://www.nature.com/nature-research/editorial-policies}
-
-\bigskip\noindent
-\textit{Scientific Reports}: \url{https://www.nature.com/srep/journal-policies/editorial-policies}
-
-\bigskip\noindent
-BMC journals: \url{https://www.biomedcentral.com/getpublished/editorial-policies}
-\end{flushleft}
+In adult ICU patients with prolonged stays, lack of health insurance was associated with higher in-hospital mortality even after adjustment for demographic characteristics, admission context, and acute illness severity. In contrast, the higher mortality observed among government-insured patients was largely explained by baseline risk differences. These findings highlight the importance of appropriate risk adjustment when studying health disparities and suggest that uninsured patients may represent a particularly vulnerable population in critical care settings.
 
 \begin{appendices}
 
-\section{Section title of first appendix}\label{secA1}
+\section{Source code - report}\label{appendix-source_code_report}
 
-An appendix contains supplementary information that is not an essential part of the text itself but which may be helpful in providing a more comprehensive understanding of the research problem or it is information that is too cumbersome to be included in the body of the paper.
+Source code used to generate this report is available on GitHub: \url{https://github.com/majoreks/ehr-a3-report}
 
 %%=============================================%%
 %% For submissions to Nature Portfolio Journals %%
